@@ -2,6 +2,8 @@ const NAV_HTML = `
   <a href="index.html" class="logo">Joey<span>.</span>Don</a>
   <div class="nav-links">
     <a href="#portfolio">Work</a>
+    <a href="#brands">Brands</a>
+    <a href="#reviews">Reviews</a>
     <a href="#about-me">About</a>
   </div>
   <a href="https://quote.joeydon.com/" class="nav-cta">Get a Quote →</a>
