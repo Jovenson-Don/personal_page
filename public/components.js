@@ -3,9 +3,8 @@ const NAV_HTML = `
   <div class="nav-links">
     <a href="#portfolio">Work</a>
     <a href="#about-me">About</a>
-    <a href="#contact">Contact</a>
   </div>
-  <a href="#contact" class="nav-cta">Let's work →</a>
+  <a href="/quote" class="nav-cta">Get a Quote →</a>
 `;
 
 const FOOTER_HTML = `

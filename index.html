@@ -45,9 +45,9 @@
       </div>
       <p class="hero-sub">A results-driven UGC creator and content strategist based in Boston, MA, focused on short-form video that earns attention, builds trust, and gives brands content their audience actually wants to watch.</p>
       <div class="hero-actions">
-        <a href="https://cjet.me/joeydon" class="btn-primary" target="_blank" rel="noopener noreferrer">
+        <a href="/quote" class="btn-primary">
           <svg viewBox="0 0 24 24"><path d="M14 2H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V8l-6-6zm2 16H8v-2h8v2zm0-4H8v-2h8v2zm-3-5V3.5L18.5 9H13z"/></svg>
-          View Media Kit
+          Get a Quote
         </a>
         <a href="#portfolio" class="btn-ghost">See my work</a>
       </div>
@@ -297,17 +297,6 @@
 
   </div>
 
-  <!-- ── STATS BAR ── -->
-  <div class="stats-bar">
-    <span class="stat-item"><span class="stat-val">6.1K+</span> Total Followers</span>
-    <span class="stat-dot">·</span>
-    <span class="stat-item"><span class="stat-val">7.47%</span> Instagram Engagement</span>
-    <span class="stat-dot">·</span>
-    <span class="stat-item"><span class="stat-val">11.79%</span> Avg TikTok Engagement</span>
-    <span class="stat-dot">·</span>
-    <span class="stat-item"><span class="stat-val">250K+</span> Total TikTok Likes</span>
-    <div class="stats-note">Based on personal content</div>
-  </div>
 
   <!-- ── ABOUT + PARTNER (side by side) ── -->
   <div class="about-duo" id="about-me">
@@ -690,42 +679,6 @@
 
 
 
-  <!-- ── CONTACT ── -->
-  <div class="contact-section" id="contact">
-    <div class="contact-inner">
-      <div class="contact-left">
-        <div class="section-label" style="color:rgba(255,255,255,0.4);">Get in touch</div>
-        <h2>Let's make something<br><span>they can't ignore.</span></h2>
-        <p>Ready to create content your audience actually wants to watch? Drop me a message and let's talk rates, deliverables, and timelines.</p>
-        <div class="contact-email">
-          <svg viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
-          <a href="mailto:iamjoeydon@gmail.com">iamjoeydon@gmail.com</a>
-        </div>
-      </div>
-      <div class="contact-right">
-        <form id="contact-form" action="https://formspree.io/f/xreyveoa" method="POST">
-          <div class="form-group">
-            <label for="name">Name</label>
-            <input type="text" id="name" name="name" placeholder="Your name" required />
-          </div>
-          <div class="form-group">
-            <label for="email">Email</label>
-            <input type="email" id="email" name="email" placeholder="your@email.com" required />
-          </div>
-          <div class="form-group">
-            <label for="message">Message</label>
-            <textarea id="message" name="message" placeholder="Tell me about your brand, what you need, and timeline..." rows="5" required></textarea>
-          </div>
-          <button type="submit" class="form-submit">Send message →</button>
-          <div class="form-success" id="form-success">
-            <svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41L9 16.17z"/></svg>
-            Message sent! I'll get back to you soon.
-          </div>
-        </form>
-      </div>
-    </div>
-  </div>
-
   <!-- ── FOOTER ── -->
   <footer></footer>
 
@@ -822,24 +775,6 @@
       setMotion();
       window.addEventListener('resize', setMotion);
     }
-
-    // Contact form
-    const form = document.getElementById('contact-form');
-    const success = document.getElementById('form-success');
-    form.addEventListener('submit', async function(e) {
-      e.preventDefault();
-      const data = new FormData(form);
-      const res = await fetch(form.action, {
-        method: 'POST',
-        body: data,
-        headers: { 'Accept': 'application/json' }
-      });
-      if (res.ok) {
-        form.reset();
-        success.classList.add('visible');
-        setTimeout(() => success.classList.remove('visible'), 5000);
-      }
-    });
   </script>
 </body>
 </html>
