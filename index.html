@@ -52,11 +52,11 @@
       <div class="hero-stage">
         <!-- Side phone (left, behind) -->
         <div class="hero-phone side side-left">
-          <img src="public/images/hero/card_left_v3.jpg" alt="" aria-hidden="true" />
+          <img src="public/images/posters/bluevine2.jpg" alt="" aria-hidden="true" />
         </div>
         <!-- Side phone (right, behind) -->
         <div class="hero-phone side side-right">
-          <img src="public/images/hero/card_right_v3.jpg" alt="" aria-hidden="true" />
+          <img src="public/images/posters/flame.jpg" alt="" aria-hidden="true" />
         </div>
         <!-- Center phone (front, playing video) -->
         <div class="hero-phone center">
@@ -736,6 +736,18 @@
       // Play inline within the card — no fullscreen / picture-in-picture
       video.setAttribute('controlsList', 'nofullscreen noremoteplayback');
       video.disablePictureInPicture = true;
+
+      // Warm the browser cache on hover/touch (does NOT touch the <video> element,
+      // so playback still starts from a clean, A/V-synced state) for faster play.
+      let warmed = false;
+      const warm = () => {
+        if (warmed) return;
+        warmed = true;
+        const s = video.querySelector('source');
+        if (s && s.src) fetch(s.src).catch(() => {});
+      };
+      thumb.addEventListener('mouseenter', warm, { once: true });
+      thumb.addEventListener('touchstart', warm, { once: true, passive: true });
 
       overlay.addEventListener('click', () => {
         // Pause any other playing video
