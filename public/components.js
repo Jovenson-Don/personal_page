@@ -4,7 +4,7 @@ const NAV_HTML = `
     <a href="#portfolio">Work</a>
     <a href="#about-me">About</a>
   </div>
-  <a href="/quote" class="nav-cta">Get a Quote →</a>
+  <a href="https://quote.joeydon.com/" class="nav-cta">Get a Quote →</a>
 `;
 
 const FOOTER_HTML = `
