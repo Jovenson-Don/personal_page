@@ -751,18 +751,6 @@
       video.setAttribute('controlsList', 'nofullscreen noremoteplayback');
       video.disablePictureInPicture = true;
 
-      // Warm the browser cache on hover/touch (does NOT touch the <video> element,
-      // so playback still starts from a clean, A/V-synced state) for faster play.
-      let warmed = false;
-      const warm = () => {
-        if (warmed) return;
-        warmed = true;
-        const s = video.querySelector('source');
-        if (s && s.src) fetch(s.src).catch(() => {});
-      };
-      thumb.addEventListener('mouseenter', warm, { once: true });
-      thumb.addEventListener('touchstart', warm, { once: true, passive: true });
-
       overlay.addEventListener('click', () => {
         // Pause any other playing video first
         allThumbs.forEach(other => {
