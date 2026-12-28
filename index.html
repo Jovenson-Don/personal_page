@@ -58,11 +58,9 @@
         <div class="hero-phone side side-right">
           <img src="public/images/posters/flame.jpg" alt="" aria-hidden="true" />
         </div>
-        <!-- Center phone (front, playing video) -->
+        <!-- Center phone (front, still shot) -->
         <div class="hero-phone center">
-          <video autoplay muted loop playsinline poster="public/images/hero/phone_poster.jpg">
-            <source src="public/videos/aiapply_1.mp4" type="video/mp4">
-          </video>
+          <img src="public/images/hero/phone_poster.jpg" alt="Joey Don's UGC ad for AIApply" />
         </div>
       </div>
     </div>
@@ -721,20 +719,6 @@
     // Play overlay: click to show controls and play (only one video at a time)
     const allThumbs = document.querySelectorAll('.video-thumb');
 
-    // The hero clip loops in the background; pause it while a portfolio video plays
-    // so the browser isn't decoding two videos at once (which can desync A/V on weaker
-    // devices), then resume it once nothing in the grid is playing.
-    const heroVideo = document.querySelector('.hero-phone.center video');
-    const anyGridPlaying = () =>
-      [...allThumbs].some(t => { const v = t.querySelector('video'); return v && !v.paused && !v.ended; });
-    let resumeTimer;
-    const resumeHeroDebounced = () => {
-      clearTimeout(resumeTimer);
-      resumeTimer = setTimeout(() => {
-        if (heroVideo && !anyGridPlaying()) heroVideo.play().catch(() => {});
-      }, 150);
-    };
-
     function stopVideo(thumb) {
       const v = thumb.querySelector('video');
       const o = thumb.querySelector('.play-overlay');
@@ -763,12 +747,8 @@
         video.play();
       });
 
-      // Pause the looping hero clip the moment this one actually starts, so the browser
-      // never decodes two videos at once (the cause of A/V drift on weaker devices).
-      video.addEventListener('play', () => { if (heroVideo) heroVideo.pause(); });
-      // Resume the hero clip once nothing in the grid is playing (pause or end).
-      video.addEventListener('pause', resumeHeroDebounced);
-      video.addEventListener('ended', () => { stopVideo(thumb); resumeHeroDebounced(); });
+      // Restore overlay when video ends
+      video.addEventListener('ended', () => stopVideo(thumb));
     });
 
     // Scroll reveal (progressive enhancement — nothing hidden if JS fails)
