@@ -55,48 +55,19 @@
 
     <div class="hero-photos">
       <div class="hero-stage">
-        <!-- Fanned background cards -->
-        <div class="fan-card fan-left">
-          <div class="mock-screen">
-            <span class="mock-tag">Reels</span>
-            <span class="mock-play"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span>
-          </div>
+        <!-- Side phone (left, behind) -->
+        <div class="hero-phone side side-left">
+          <img src="public/images/hero/card_left.jpg" alt="" aria-hidden="true" />
         </div>
-        <div class="fan-card fan-right">
-          <div class="mock-screen alt">
-            <span class="mock-tag">TikTok</span>
-            <span class="mock-play"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span>
-          </div>
+        <!-- Side phone (right, behind) -->
+        <div class="hero-phone side side-right">
+          <img src="public/images/hero/card_right.jpg" alt="" aria-hidden="true" />
         </div>
-
-        <!-- Center phone: stylised short-form video UI -->
-        <div class="hero-phone">
-          <div class="phone-screen">
-            <span class="phone-notch"></span>
-            <div class="phone-progress"><i class="on"></i><i></i><i></i></div>
-            <div class="phone-top">
-              <span class="phone-cat">UGC · SHORT-FORM</span>
-              <span class="phone-live"><b></b>LIVE</span>
-            </div>
-
-            <button class="phone-play" aria-label="Play">
-              <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
-            </button>
-
-            <div class="phone-rail">
-              <span class="rail-ico"><svg viewBox="0 0 24 24"><path d="M12 21s-8-5.33-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 5.67-8 11-8 11z"/></svg><em>12.4k</em></span>
-              <span class="rail-ico"><svg viewBox="0 0 24 24"><path d="M4 4h16v12H7l-3 3z"/></svg><em>842</em></span>
-              <span class="rail-ico"><svg viewBox="0 0 24 24"><path d="M4 12l16-8-6 16-3-6-7-2z"/></svg><em>2.1k</em></span>
-            </div>
-
-            <div class="phone-caption">
-              <span class="cap-avatar">JD</span>
-              <div class="cap-text">
-                <strong>@joeydon</strong>
-                <p>UGC ads that actually convert 🔥</p>
-              </div>
-            </div>
-          </div>
+        <!-- Center phone (front, playing video) -->
+        <div class="hero-phone center">
+          <video autoplay muted loop playsinline poster="public/images/hero/phone_poster.jpg">
+            <source src="public/videos/aiapply_1.mp4" type="video/mp4">
+          </video>
         </div>
       </div>
     </div>
