@@ -305,26 +305,28 @@ a.logo { text-decoration: none; }
   from { opacity: 0; transform: translate(-50%, calc(-50% + 26px)); }
   to   { opacity: 1; transform: translate(-50%, -50%); }
 }
-/* Side phones — slightly smaller, rotated, tucked behind */
+/* Side phones — same size, tightly fanned behind the center */
 .hero-phone.side {
-  width: 258px;
+  width: 276px;
   z-index: 2;
 }
 .hero-phone.side-left {
-  transform: translate(-104%, -50%) rotate(-14deg) scale(0.9);
+  transform: translate(-80%, -50%) rotate(-12deg);
+  transform-origin: bottom center;
   animation: phoneInLeft 0.85s 0.55s forwards;
 }
 .hero-phone.side-right {
-  transform: translate(4%, -50%) rotate(14deg) scale(0.9);
+  transform: translate(-20%, -50%) rotate(12deg);
+  transform-origin: bottom center;
   animation: phoneInRight 0.85s 0.55s forwards;
 }
 @keyframes phoneInLeft {
-  from { opacity: 0; transform: translate(-60%, -50%) rotate(0deg) scale(0.9); }
-  to   { opacity: 1; transform: translate(-104%, -50%) rotate(-14deg) scale(0.9); }
+  from { opacity: 0; transform: translate(-60%, -50%) rotate(0deg); }
+  to   { opacity: 1; transform: translate(-80%, -50%) rotate(-12deg); }
 }
 @keyframes phoneInRight {
-  from { opacity: 0; transform: translate(-40%, -50%) rotate(0deg) scale(0.9); }
-  to   { opacity: 1; transform: translate(4%, -50%) rotate(14deg) scale(0.9); }
+  from { opacity: 0; transform: translate(-40%, -50%) rotate(0deg); }
+  to   { opacity: 1; transform: translate(-20%, -50%) rotate(12deg); }
 }
 @media (prefers-reduced-motion: reduce) {
   .hero-phone { animation: none !important; opacity: 1; }
