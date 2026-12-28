@@ -721,10 +721,24 @@
     // Play overlay: click to show controls and play (only one video at a time)
     const allThumbs = document.querySelectorAll('.video-thumb');
 
+    // The hero clip loops in the background; pause it while a portfolio video plays
+    // so the browser isn't decoding two videos at once (which can desync A/V on weaker
+    // devices), then resume it once nothing in the grid is playing.
+    const heroVideo = document.querySelector('.hero-phone.center video');
+    const anyGridPlaying = () =>
+      [...allThumbs].some(t => { const v = t.querySelector('video'); return v && !v.paused && !v.ended; });
+    let resumeTimer;
+    const resumeHeroDebounced = () => {
+      clearTimeout(resumeTimer);
+      resumeTimer = setTimeout(() => {
+        if (heroVideo && !anyGridPlaying()) heroVideo.play().catch(() => {});
+      }, 150);
+    };
+
     function stopVideo(thumb) {
       const v = thumb.querySelector('video');
       const o = thumb.querySelector('.play-overlay');
-      v.pause();
+      if (!v.paused) v.pause();
       v.removeAttribute('controls');
       o.style.display = '';
     }
@@ -750,7 +764,7 @@
       thumb.addEventListener('touchstart', warm, { once: true, passive: true });
 
       overlay.addEventListener('click', () => {
-        // Pause any other playing video
+        // Pause any other playing video first
         allThumbs.forEach(other => {
           if (other !== thumb) stopVideo(other);
         });
@@ -761,8 +775,12 @@
         video.play();
       });
 
-      // Restore overlay when video ends
-      video.addEventListener('ended', () => stopVideo(thumb));
+      // Pause the looping hero clip the moment this one actually starts, so the browser
+      // never decodes two videos at once (the cause of A/V drift on weaker devices).
+      video.addEventListener('play', () => { if (heroVideo) heroVideo.pause(); });
+      // Resume the hero clip once nothing in the grid is playing (pause or end).
+      video.addEventListener('pause', resumeHeroDebounced);
+      video.addEventListener('ended', () => { stopVideo(thumb); resumeHeroDebounced(); });
     });
 
     // Scroll reveal (progressive enhancement — nothing hidden if JS fails)
