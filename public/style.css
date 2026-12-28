@@ -72,10 +72,11 @@ nav {
   position: sticky;
   top: 0;
   z-index: 100;
-  display: flex;
-  justify-content: space-between;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
   align-items: center;
-  padding: 1rem 2.5rem;
+  height: 64px;
+  padding: 0 2rem;
   background: rgba(250,247,244,0.8);
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
@@ -91,7 +92,7 @@ a.logo { text-decoration: none; }
   color: var(--black);
   letter-spacing: -0.01em;
 }
-.logo span { color: var(--black); }
+.logo span { color: var(--accent); }
 
 .nav-links {
   display: flex;
@@ -100,42 +101,48 @@ a.logo { text-decoration: none; }
 }
 
 .nav-links a {
-  font-family: 'Syne', ui-sans-serif, system-ui, sans-serif;
-  font-size: 12px;
-  font-weight: 600;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
+  font-family: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif;
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: normal;
+  text-transform: none;
   color: var(--muted);
   transition: color 0.2s;
 }
 .nav-links a:hover { color: var(--black); }
 
 .nav-cta {
+  justify-self: end;
   background: var(--black);
   color: white;
-  padding: 0.5rem 1.2rem;
+  padding: 0.6rem 1.3rem;
   border-radius: 999px;
-  font-size: 12px;
-  font-weight: 500;
-  letter-spacing: 0.04em;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: normal;
   transition: background 0.2s, transform 0.15s;
   white-space: nowrap;
 }
 .nav-cta:hover { background: var(--accent); transform: scale(1.03); }
 
-/* ── HERO (single-column, reference layout) ── */
+/* ── HERO (two-column on desktop: text left, phones right) ── */
 .hero {
   position: relative;
-  min-height: auto;
-  padding: 3.5rem 2rem 1.5rem;
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  align-items: center;
+  gap: 2.5rem;
+  max-width: 1240px;
+  margin: 0 auto;
+  min-height: 84vh;
+  padding: 2rem 3rem;
   background: transparent;
   overflow: hidden;
 }
 
 .hero-text {
-  max-width: 1080px;
-  margin: 0 auto;
-  padding: 1rem 0.5rem 0;
+  max-width: 620px;
+  padding: 0;
 }
 
 .hero-eyebrow {
@@ -256,10 +263,10 @@ a.logo { text-decoration: none; }
 /* ── HERO PHONES (centered fan below text — matches reference) ── */
 .hero-phones {
   width: 100%;
-  margin: 2.75rem auto 0;
+  margin: 0;
   display: flex;
   justify-content: center;
-  padding: 0 1rem;
+  padding: 0;
 }
 /* Sized container: the center phone (in flow) defines the height */
 .hero-stage {
@@ -1484,6 +1491,18 @@ footer {
 .footer-copy {
   font-size: 11px;
   color: rgba(255,255,255,0.2);
+}
+
+/* ── HERO: stack to single column below desktop ── */
+@media (max-width: 1024px) {
+  .hero {
+    display: block;
+    min-height: auto;
+    max-width: 100%;
+    padding: 3.25rem 2rem 1.5rem;
+  }
+  .hero-text { max-width: 720px; }
+  .hero-phones { margin-top: 2.5rem; }
 }
 
 /* ── MOBILE ── */
