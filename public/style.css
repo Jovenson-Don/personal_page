@@ -253,33 +253,24 @@ a.logo { text-decoration: none; }
 }
 .hero-hired strong { color: var(--black); font-weight: 700; }
 
-/* ── HERO PHONES (centered below the text, reference layout) ── */
+/* ── HERO PHONES (centered fan below text — matches reference) ── */
 .hero-phones {
-  position: relative;
   width: 100%;
-  height: 560px;
-  margin: 2.5rem auto 0;
-  overflow: hidden;
-}
-
-/* ── HERO: THREE PHONES (center plays video, two behind) ── */
-.hero-stage {
-  position: absolute;
-  inset: 0;
+  margin: 2.75rem auto 0;
   display: flex;
-  align-items: center;
   justify-content: center;
-  z-index: 1;
+  padding: 0 1rem;
+}
+/* Sized container: the center phone (in flow) defines the height */
+.hero-stage {
+  position: relative;
+  width: min(560px, 96vw);
 }
 /* Shared phone shell */
 .hero-phone {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  width: 288px;
+  background: #0d0b08;
   /* screen matches 9:16 video once 8px bezel is accounted for → no crop */
   aspect-ratio: 250 / 432;
-  background: #0d0b08;
   border-radius: 34px;
   padding: 8px;
   box-shadow: 0 34px 80px rgba(26,20,9,0.30), 0 10px 24px rgba(26,20,9,0.16);
@@ -295,38 +286,42 @@ a.logo { text-decoration: none; }
   display: block;
   background: #0d0b08;
 }
-/* Center phone — front, upright, playing */
+/* Center phone — largest, front, in normal flow (sets container height) */
 .hero-phone.center {
+  position: relative;
   z-index: 3;
-  transform: translate(-50%, -50%);
+  width: 56%;
+  margin: 0 auto;
   animation: phoneInCenter 0.8s 0.4s forwards;
 }
 @keyframes phoneInCenter {
-  from { opacity: 0; transform: translate(-50%, calc(-50% + 26px)); }
-  to   { opacity: 1; transform: translate(-50%, -50%); }
+  from { opacity: 0; transform: translateY(26px); }
+  to   { opacity: 1; transform: translateY(0); }
 }
-/* Side phones — same size, tightly fanned behind the center */
+/* Side phones — smaller, pinned to the edges, gentle tilt, vertically centered */
 .hero-phone.side {
-  width: 276px;
+  position: absolute;
+  top: 50%;
+  width: 38%;
   z-index: 2;
 }
 .hero-phone.side-left {
-  transform: translate(-80%, -50%) rotate(-12deg);
-  transform-origin: bottom center;
+  left: 0;
+  transform: translateY(-50%) rotate(-6deg);
   animation: phoneInLeft 0.85s 0.55s forwards;
 }
 .hero-phone.side-right {
-  transform: translate(-20%, -50%) rotate(12deg);
-  transform-origin: bottom center;
+  right: 0;
+  transform: translateY(-50%) rotate(6deg);
   animation: phoneInRight 0.85s 0.55s forwards;
 }
 @keyframes phoneInLeft {
-  from { opacity: 0; transform: translate(-60%, -50%) rotate(0deg); }
-  to   { opacity: 1; transform: translate(-80%, -50%) rotate(-12deg); }
+  from { opacity: 0; transform: translateY(-50%) rotate(0deg); }
+  to   { opacity: 1; transform: translateY(-50%) rotate(-6deg); }
 }
 @keyframes phoneInRight {
-  from { opacity: 0; transform: translate(-40%, -50%) rotate(0deg); }
-  to   { opacity: 1; transform: translate(-20%, -50%) rotate(12deg); }
+  from { opacity: 0; transform: translateY(-50%) rotate(0deg); }
+  to   { opacity: 1; transform: translateY(-50%) rotate(6deg); }
 }
 @media (prefers-reduced-motion: reduce) {
   .hero-phone { animation: none !important; opacity: 1; }
@@ -1493,7 +1488,6 @@ footer {
 
 /* ── MOBILE ── */
 @media (max-width: 900px) {
-  .hero-phones { height: 520px; }
   .about-section { grid-template-columns: 1fr; gap: 2.5rem; }
   .about-photo { height: 420px; width: 100%; aspect-ratio: unset; }
   .about-photo-frame { inset: 1rem; }
@@ -1508,9 +1502,6 @@ footer {
 
   .hero { padding: 2.5rem 1.2rem 1rem; }
   .hero-text { padding: 0.5rem 0.3rem 0; }
-  .hero-phones { height: 470px; }
-  .hero-phone.center { width: 230px; }
-  .hero-phone.side { width: 206px; }
   .about-photo { height: 340px; width: 100%; aspect-ratio: unset; }
   .about-photo-frame { inset: 0 1.5rem 0 1.5rem; border-radius: 20px; }
 
@@ -1550,9 +1541,6 @@ footer {
 @media (max-width: 480px) {
   /* Contact link covers the same action — drop the CTA so nav fits one row */
   .nav-cta { display: none; }
-  .hero-phones { height: 400px; }
-  .hero-phone.center { width: 194px; }
-  .hero-phone.side { width: 174px; }
   .about-photo { height: 280px; width: 100%; aspect-ratio: unset; }
   .video-grid { grid-template-columns: 1fr; }
   .pitch-list li { font-size: 14px; }
