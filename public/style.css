@@ -134,8 +134,8 @@ a.logo { text-decoration: none; }
   gap: 2.5rem;
   max-width: 1240px;
   margin: 0 auto;
-  min-height: 84vh;
-  padding: 2rem 3rem;
+  min-height: auto;
+  padding: 1.25rem 3rem 2rem;
   background: transparent;
   overflow: hidden;
 }
