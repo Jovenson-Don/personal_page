@@ -6,7 +6,10 @@ const NAV_HTML = `
     <a href="#reviews">Reviews</a>
     <a href="#about-me">About</a>
   </div>
-  <a href="https://quote.joeydon.com/" class="nav-cta">Get a Quote →</a>
+  <div class="nav-right">
+    <a href="https://tracker.joeydon.com/" class="nav-login">Login</a>
+    <a href="https://quote.joeydon.com/" class="nav-cta">Get a Quote →</a>
+  </div>
 `;
 
 const FOOTER_HTML = `
