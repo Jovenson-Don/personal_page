@@ -7,7 +7,7 @@ const NAV_HTML = `
     <a href="#about-me">About</a>
   </div>
   <div class="nav-right">
-    <a href="https://tracker.joeydon.com/" class="nav-login">Login</a>
+    <a href="https://login.joeydon.com/" class="nav-login">Login</a>
     <a href="https://quote.joeydon.com/" class="nav-cta">Get a Quote →</a>
   </div>
 `;
