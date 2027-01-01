@@ -710,6 +710,33 @@
 
   <script src="public/components.js"></script>
   <script>
+    // Hero: randomize the two side phones on each load (center stays bluevine2)
+    (function () {
+      const pool = [
+        'aiapply_1', 'aiapply_2', 'bluevine', 'convoassist', 'dailybelts', 'flame',
+        'fuser', 'lithios', 'meetava', 'meetava_2', 'pitchbrand', 'readingcom',
+        'speakon', 'timelessjump', 'useclip', 'viddycom'
+      ];
+      const leftEl = document.querySelector('.side-left video');
+      const rightEl = document.querySelector('.side-right video');
+      if (!leftEl || !rightEl) return;
+
+      // Pick two distinct clips at random
+      const a = Math.floor(Math.random() * pool.length);
+      let b = Math.floor(Math.random() * (pool.length - 1));
+      if (b >= a) b++;
+      const picks = [pool[a], pool[b]];
+
+      [leftEl, rightEl].forEach((videoEl, i) => {
+        const name = picks[i];
+        const source = videoEl.querySelector('source');
+        source.src = `public/videos/${name}.mp4`;
+        videoEl.setAttribute('poster', `public/images/posters/${name}.jpg`);
+        videoEl.load();
+        videoEl.play().catch(() => {});
+      });
+    })();
+
     // Portfolio filter
     document.querySelectorAll('.filter-btn').forEach(btn => {
       btn.addEventListener('click', () => {
